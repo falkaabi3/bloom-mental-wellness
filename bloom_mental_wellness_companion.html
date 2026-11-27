@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom — Mental Wellness Companion</title>
+<style>
+:root{
+  --ink:#34445a;--muted:#718096;--paper:#fffdfb;--lav:#eee9ff;--pink:#ffe9ef;
+  --mint:#e4f5ed;--blue:#e8f3ff;--peach:#fff0e2;--line:#e9e8ef;--purple:#8e7acb;
+  --shadow:0 14px 40px rgba(87,83,126,.09)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#faf7ff 0%,#fff8f5 48%,#f2fbf7 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:22px 24px 56px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#d9cef9,#f9dce8);display:grid;place-items:center;font-size:21px}
+.navtag{font-size:13px;color:#7e7896;background:#fff;padding:9px 14px;border:1px solid var(--line);border-radius:99px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:34px 0 28px}
+.eyebrow{color:#8e7acb;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-2.7px;margin:13px 0 16px}
+h1 span{color:#9a88d2}
+.lead{max-width:560px;color:var(--muted);font-size:16px;line-height:1.75}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:750;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:#8e7acb;color:white;box-shadow:0 8px 18px #bdb0e755}
+.secondary{background:#fff;color:#6e6590;border:1px solid var(--line)}
+.art{min-height:300px;border-radius:30px;background:linear-gradient(145deg,#eee9ff,#ffeaf0 65%,#fff1e5);display:grid;place-items:center;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;background:#fff9;filter:blur(1px)}
+.orb.a{width:190px;height:190px;top:-55px;right:-20px}.orb.b{width:120px;height:120px;bottom:-30px;left:-20px}
+.art-center{position:relative;text-align:center}
+.plant{font-size:104px;filter:drop-shadow(0 10px 8px #8e7acb22)}
+.art-note{background:#ffffffd9;border:1px solid #fff;border-radius:16px;padding:12px 17px;margin-top:6px;font-size:13px;color:#77708e;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:18px}
+.card{background:#ffffffd9;border:1px solid #eeebf3;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.card h2{font-size:20px;margin:0 0 7px;letter-spacing:-.5px}
+.sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.mood{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 4px;color:var(--ink);font-size:12px}
+.mood span{display:block;font-size:25px;margin-bottom:6px}
+.mood.active{border:2px solid #a394d8;background:#f5f1ff;padding:12px 3px}
+.result{margin-top:16px;background:#f4f0ff;border-radius:16px;padding:15px;color:#625b7c;font-size:14px;line-height:1.6;display:none}
+.chatbox{background:#f8f7fc;border-radius:18px;padding:16px;min-height:160px;display:flex;flex-direction:column;gap:11px}
+.bubble{max-width:90%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.55}
+.bot{background:white;border:1px solid var(--line);align-self:flex-start}
+.user{background:#eae4fb;align-self:flex-end}
+.chat-controls{display:flex;gap:8px;margin-top:12px}
+textarea{resize:vertical;min-height:48px;max-height:110px;flex:1;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);background:white;outline:none}
+textarea:focus{border-color:#a394d8}
+.send{background:#8e7acb;color:white;border:0;border-radius:14px;padding:0 18px;font-weight:700}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tool{border-radius:20px;padding:20px;border:1px solid #eeebf3;background:#fff}
+.tool:nth-child(1){background:var(--mint)}.tool:nth-child(2){background:var(--blue)}.tool:nth-child(3){background:var(--peach)}
+.tool .emoji{font-size:27px}.tool h3{margin:10px 0 6px;font-size:16px}.tool p{margin:0;color:#718096;font-size:13px;line-height:1.55}
+.tool button{margin-top:13px;background:#ffffffc9;border:1px solid #ffffff;border-radius:11px;padding:9px 12px;color:#625b7c;font-weight:700;font-size:12px}
+.exercise{display:none;margin-top:13px;background:#f8f6ff;border-radius:15px;padding:15px;font-size:14px;line-height:1.7;color:#625b7c}
+footer{margin-top:26px;padding:22px;text-align:center;color:#8790a0;font-size:12px;line-height:1.7}
+footer strong{color:#6e6590}
+
+.navlinks{display:flex;gap:18px}
+.navlinks a{color:#77708e;text-decoration:none;font-size:13px;font-weight:700}
+.navlinks a:hover{color:#8e7acb}
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.affirmation{font-size:21px;line-height:1.45;color:#71649c;background:linear-gradient(135deg,#f2edff,#fff0f4);border-radius:18px;padding:22px;margin:15px 0 17px;font-weight:750;min-height:96px;display:flex;align-items:center}
+.weekchart{height:125px;display:flex;align-items:end;justify-content:space-around;gap:8px;padding:12px 4px 4px;margin:10px 0 14px;border-bottom:1px solid var(--line)}
+.chart-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font-size:10px;color:#8b8da0}
+.chart-bar{width:min(28px,75%);min-height:5px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#c9baf4,#f3cbdc);position:relative}
+.chart-emoji{font-size:15px;height:19px}
+.empty-chart{align-self:center;width:100%;text-align:center;color:#9397a5;font-size:12px}
+.journal-card{margin-top:20px}
+.journal-entry{width:100%;min-height:130px;background:#fffdfd;line-height:1.6}
+.journal-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#journalStatus{font-size:12px;color:#7b719a}
+@media(max-width:760px){.navlinks{order:3;width:100%;justify-content:space-between}.nav{flex-wrap:wrap}.extras-grid{grid-template-columns:1fr}}
+
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:18px}.art{min-height:230px}.tools{grid-template-columns:1fr}.moods{gap:5px}.mood{font-size:10px;padding:10px 2px}.mood span{font-size:22px}.wrap{padding:16px 15px 35px}}
+
+.long-section{margin-top:22px}
+.section-intro{max-width:720px;color:var(--muted);font-size:14px;line-height:1.75;margin:8px 0 18px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card{background:#fff;border:1px solid #eeebf3;border-radius:20px;padding:20px}
+.info-card:nth-child(1){background:#f0ebff}.info-card:nth-child(2){background:#fff0f3}.info-card:nth-child(3){background:#eaf7f0}
+.info-card .big{font-size:27px}.info-card h3{margin:9px 0 7px;font-size:16px}.info-card p{margin:0;color:#718096;font-size:13px;line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px}
+.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:11px;background:#eee9ff;color:#7968ae;margin-bottom:10px}
+.step p{font-size:13px;line-height:1.65;color:#718096;margin:6px 0 0}
+.goal-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.goal-row input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:13px;padding:13px;background:white;color:var(--ink);font:inherit}
+.goal-list{padding-left:20px;color:#66748a;font-size:14px;line-height:1.9}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin:9px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#5f5879}
+.faq details p{font-size:13px;line-height:1.7;color:#718096;margin:10px 0 0}
+.support-note{background:linear-gradient(120deg,#f0ebff,#eaf7f0);border-radius:22px;padding:24px;line-height:1.75;color:#625b7c}
+@media(max-width:760px){.info-grid,.steps{grid-template-columns:1fr}.goal-row{align-items:stretch}.goal-row input{min-width:100%}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="brand"><div class="logo">✿</div> bloom<span style="color:#a394d8">.</span></div>
+  <div class="navlinks"><a href="#checkin">Mood</a><a href="#companion">Companion</a><a href="#tools">Calm tools</a><a href="#journal">Journal</a></div>
+  <div class="navtag">A gentle space to check in</div></nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Your mental wellness companion</div>
+      <h1>Small steps.<br><span>Brighter days.</span></h1>
+      <p class="lead">A friendly place to pause, understand how you’re feeling, and find a small positive step forward. You don’t have to figure everything out at once.</p>
+      <div class="hero-actions"><button class="btn primary" onclick="document.getElementById('checkin').scrollIntoView({behavior:'smooth'})">Check in with yourself</button><button class="btn secondary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore calming tools</button></div>
+    </div>
+    <div class="art"><div class="orb a"></div><div class="orb b"></div><div class="art-center"><div class="plant">🌷</div><div class="art-note">You deserve patience, care & kindness.</div></div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="checkin">
+      <h2>How are you feeling today?</h2><p class="sub">Choose the feeling that fits best right now. Every feeling is okay.</p>
+      <div class="moods">
+        <button class="mood" onclick="pickMood(this,'Happy','That’s lovely. Take a moment to notice what’s going well today.')"><span>😊</span>Happy</button>
+        <button class="mood" onclick="pickMood(this,'Okay','It’s okay to have an ordinary day. What is one small thing you need?')"><span>🙂</span>Okay</button>
+        <button class="mood" onclick="pickMood(this,'Tired','You may need a little rest. Try choosing one thing you can make easier today.')"><span>😴</span>Tired</button>
+        <button class="mood" onclick="pickMood(this,'Stressed','Pause for a moment. You could try a slow breath and focus on just the next small step.')"><span>😣</span>Stressed</button>
+        <button class="mood" onclick="pickMood(this,'Sad','You don’t have to pretend to feel okay. Consider talking with someone you trust.')"><span>😔</span>Sad</button>
+      </div>
+      <div class="result" id="moodResult" aria-live="polite"></div>
+    </div>
+    <div class="card" id="companion">
+      <h2>Talk it out</h2><p class="sub">Write what’s on your mind and get a gentle reflection. This demo uses sample responses, not a live AI.</p>
+      <div class="chatbox" id="chat"><div class="bubble bot">Hi! I’m Bloom. What’s one thing on your mind today?</div></div>
+      <div class="chat-controls"><textarea id="message" placeholder="Type a thought here..." aria-label="Your message"></textarea><button class="send" onclick="sendMessage()">Send</button></div>
+      <p style="font-size:11px;color:#9299a6;margin:9px 2px 0">For this school prototype, messages are not saved or sent anywhere.</p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div style="margin:30px 2px 14px"><div class="eyebrow">Little ways to reset</div><h2 style="font-size:25px;margin:7px 0">Choose a calming activity</h2><p class="sub">Try one that feels comfortable for you. You can stop whenever you want.</p></div>
+    <div class="tools">
+      <div class="tool"><div class="emoji">🌿</div><h3>Grounding moment</h3><p>Bring your attention back to the present with a simple senses activity.</p><button onclick="showExercise('ground')">Try this</button><div class="exercise" id="ground">Look around and notice: 5 things you can see, 4 things you can feel, 3 things you can hear, 2 things you can smell, and 1 thing you can taste. Go at your own pace.</div></div>
+      <div class="tool"><div class="emoji">☁️</div><h3>Gentle breathing</h3><p>Take a comfortable pause and let your breathing return to its natural rhythm.</p><button onclick="showExercise('breath')">Try this</button><div class="exercise" id="breath">Sit comfortably. Breathe in gently, then breathe out slowly. Repeat a few times without forcing or holding your breath. Stop if you feel uncomfortable.</div></div>
+      <div class="tool"><div class="emoji">📝</div><h3>Thought journal</h3><p>Give your thoughts a little space with a simple reflection prompt.</p><button onclick="showExercise('journal')">Try this</button><div class="exercise" id="journal">Try writing: “Right now I feel…”, “One thing that might help is…”, and “Someone I can talk to is…” You do not need to share your writing.</div></div>
+    </div>
+  </section>
+  <section class="extras-grid">
+    <div class="card">
+      <div class="eyebrow">A little encouragement</div>
+      <h2>Today's affirmation</h2>
+      <p class="sub">A kind reminder you can take into your day.</p>
+      <div class="affirmation" id="affirmation">I can take things one step at a time.</div>
+      <button class="btn secondary" onclick="newAffirmation()">Give me another</button>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Your week at a glance</div>
+      <h2>Mood check-in history</h2>
+      <p class="sub">Your recent check-ins appear here on this device.</p>
+      <div class="weekchart" id="weekchart"><div class="empty-chart">Choose a mood above to start your weekly check-ins.</div></div>
+      <button class="btn secondary" onclick="clearMoodHistory()">Clear history</button>
+    </div>
+  </section>
+  <section class="card journal-card" id="journal">
+    <div class="eyebrow">A quiet corner for your thoughts</div>
+    <h2>My journal</h2>
+    <p class="sub">Write privately for yourself. Your entry stays in this browser on this device.</p>
+    <textarea id="journalEntry" class="journal-entry" placeholder="Today, I am thinking about..." aria-label="Journal entry"></textarea>
+    <div class="journal-actions"><button class="btn primary" onclick="saveJournal()">Save entry on this device</button><button class="btn secondary" onclick="clearJournal()">Clear entry</button><span id="journalStatus" aria-live="polite"></span></div>
+  </section>
+
+  <section class="card long-section" id="about-bloom">
+    <div class="eyebrow">Getting to know yourself</div>
+    <h2>What does mental wellness mean?</h2>
+    <p class="section-intro">Mental wellness is about how we understand our feelings, handle everyday challenges, connect with other people, and look after our overall well-being. It does not mean feeling happy all the time. Every person has different feelings, and those feelings can change from day to day.</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="big">🌱</div><h3>Notice your feelings</h3><p>Taking a moment to name an emotion can help you understand what you might need, such as rest, encouragement, or a conversation.</p></div>
+      <div class="info-card"><div class="big">☀️</div><h3>Build helpful habits</h3><p>Regular sleep, enjoyable movement, breaks, hobbies, and time with people you care about can support everyday well-being.</p></div>
+      <div class="info-card"><div class="big">🤝</div><h3>Stay connected</h3><p>Talking with a trusted friend, family member, teacher, or counsellor can help you feel supported when something is difficult.</p></div>
+    </div>
+  </section>
+
+  <section class="long-section">
+    <div style="margin:0 2px 14px"><div class="eyebrow">A simple daily reset</div><h2 style="font-size:25px;margin:7px 0">Small habits that can support your day</h2>
+    <p class="section-intro">You do not need to do every activity. Choose ideas that fit your day and your needs. Even one small action can be a useful start.</p></div>
+    <div class="steps">
+      <div class="step"><b>1</b><strong>Start gently</strong><p>Give yourself a moment in the morning to notice how you feel and think about what matters today.</p></div>
+      <div class="step"><b>2</b><strong>Take breaks</strong><p>Pause between tasks, stretch if you want to, drink water, or look away from your screen for a while.</p></div>
+      <div class="step"><b>3</b><strong>Do something you enjoy</strong><p>Make time for a hobby, music, reading, sport, art, or another activity that feels meaningful to you.</p></div>
+      <div class="step"><b>4</b><strong>Wind down</strong><p>When possible, make space for a calmer evening routine and enough sleep for your age and needs.</p></div>
+    </div>
+  </section>
+
+  <section class="card long-section" id="small-goal">
+    <div class="eyebrow">One step at a time</div>
+    <h2>Choose a small goal for today</h2>
+    <p class="sub">A goal can be simple and realistic. Add one idea below, then mark it complete when you have done it.</p>
+    <div class="goal-row"><input id="goalInput" type="text" maxlength="90" placeholder="Example: Take a short screen break"><button class="btn primary" onclick="addGoal()">Add my goal</button></div>
+    <ul class="goal-list" id="goalList"><li>Your goals will appear here.</li></ul>
+    <p class="sub" style="margin:10px 0 0">This is just a gentle reminder, not a test. It is okay to change your goal or leave it for another day.</p>
+  </section>
+
+  <section class="long-section" id="support">
+    <div class="support-note">
+      <div class="eyebrow">You do not have to handle everything alone</div>
+      <h2 style="margin:7px 0 8px">Finding support</h2>
+      <p>If a feeling or problem is becoming difficult to manage, consider speaking with a trusted adult. This could be a parent or family member, teacher, school counsellor, or another responsible adult you feel comfortable with. You can start with a simple sentence such as, “I have something on my mind and I would like someone to listen.”</p>
+      <p>If you are worried about your immediate safety, tell a trusted adult right away and contact local emergency services. Bloom is a school project and cannot provide crisis support.</p>
+    </div>
+  </section>
+
+  <section class="card long-section faq" id="faq">
+    <div class="eyebrow">A few helpful answers</div>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Do I have to feel positive every day?</summary><p>No. It is normal to experience different emotions. The aim is not to force yourself to feel happy, but to notice what you are feeling and find support when you need it.</p></details>
+    <details><summary>Is Bloom a real therapist or a live AI?</summary><p>No. Bloom is an educational website prototype. Its companion section uses pre-written sample responses and does not understand messages like a real AI system or replace professional support.</p></details>
+    <details><summary>Where is my journal saved?</summary><p>The journal and mood history are stored in this browser on this device. They are not sent to a server by this prototype. Someone who can access your device or browser may still be able to see them, so avoid writing sensitive information on a shared device.</p></details>
+    <details><summary>What if I do not know how I feel?</summary><p>That is okay. You can choose “Okay,” take a break, or skip the check-in. You do not have to find the perfect word for a feeling.</p></details>
+    <details><summary>Can I use the calming activities in any order?</summary><p>Yes. Choose the activity that feels comfortable, or skip them all. Stop any activity if it makes you uncomfortable.</p></details>
+  </section>
+
+  <footer><strong>A reminder:</strong> Bloom is a student-made educational prototype, not a therapist, medical device, or emergency service. It does not diagnose or treat mental-health conditions. If you feel overwhelmed or unsafe, please speak with a trusted adult or qualified professional. If there is immediate danger, contact local emergency services.<br><br>Designed for the Grade 9 STREAM Project · AI for Health and Well-Being</footer>
+</div>
+<script>
+function pickMood(el,mood,message){
+  document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const box=document.getElementById('moodResult');
+  box.style.display='block';
+  box.innerHTML='<strong>Today you feel: '+mood+'.</strong><br>'+message;
+  const icons={Happy:'😊',Okay:'🙂',Tired:'😴',Stressed:'😣',Sad:'😔'};
+  let history=JSON.parse(localStorage.getItem('bloomMoodHistory')||'[]');
+  const today=new Date().toLocaleDateString();
+  history=history.filter(x=>x.date!==today);
+  history.push({date:today,mood:mood,emoji:icons[mood]});
+  localStorage.setItem('bloomMoodHistory',JSON.stringify(history.slice(-7)));
+  renderMoodHistory();
+}
+function sendMessage(){
+  const field=document.getElementById('message'),value=field.value.trim();
+  if(!value)return;
+  const chat=document.getElementById('chat');
+  const user=document.createElement('div');user.className='bubble user';user.textContent=value;chat.appendChild(user);
+  const reply=document.createElement('div');reply.className='bubble bot';
+  const lower=value.toLowerCase();
+  if(/school|exam|homework|test/.test(lower)) reply.textContent='School can feel like a lot sometimes. What is one small part you could focus on first? You could also ask a teacher or someone you trust for help.';
+  else if(/sad|lonely|upset|cry/.test(lower)) reply.textContent='I’m sorry things feel difficult right now. Your feelings matter. Would it help to take a gentle pause or talk to someone you trust?';
+  else if(/stress|anxious|worry|nervous/.test(lower)) reply.textContent='That sounds like a lot to carry. Try slowing down and naming just one thing you can do next. You do not need to solve everything right now.';
+  else reply.textContent='Thank you for sharing that. What might help you feel a little more supported right now? You could take a break or talk with someone you trust.';
+  chat.appendChild(reply);field.value='';chat.scrollTop=chat.scrollHeight;
+}
+function showExercise(id){const box=document.getElementById(id);box.style.display=box.style.display==='block'?'none':'block';}
+const affirmations=[
+  'I can take things one step at a time.',
+  'My feelings deserve care and attention.',
+  'I do not have to be perfect to make progress.',
+  'It is okay to pause and ask for support.',
+  'Small steps still count as progress.',
+  'I can give myself the same kindness I give others.'
+];
+function newAffirmation(){
+  const el=document.getElementById('affirmation');
+  let next=affirmations[Math.floor(Math.random()*affirmations.length)];
+  if(affirmations.length>1 && next===el.textContent) next=affirmations[(affirmations.indexOf(next)+1)%affirmations.length];
+  el.textContent=next;
+}
+function renderMoodHistory(){
+  const el=document.getElementById('weekchart');
+  const history=JSON.parse(localStorage.getItem('bloomMoodHistory')||'[]');
+  if(!history.length){el.innerHTML='<div class="empty-chart">Choose a mood above to start your weekly check-ins.</div>';return;}
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  el.innerHTML=history.map(item=>{
+    const d=new Date(item.date);
+    return '<div class="chart-day"><div class="chart-emoji">'+item.emoji+'</div><div class="chart-bar" style="height:55px"></div><span>'+days[d.getDay()]+'</span></div>';
+  }).join('');
+}
+function clearMoodHistory(){
+  localStorage.removeItem('bloomMoodHistory');
+  renderMoodHistory();
+}
+function saveJournal(){
+  const value=document.getElementById('journalEntry').value;
+  localStorage.setItem('bloomJournalEntry',value);
+  document.getElementById('journalStatus').textContent='Saved on this device.';
+}
+function clearJournal(){
+  document.getElementById('journalEntry').value='';
+  localStorage.removeItem('bloomJournalEntry');
+  document.getElementById('journalStatus').textContent='Entry cleared from this device.';
+}
+
+function addGoal(){
+  const input=document.getElementById('goalInput');
+  const value=input.value.trim();
+  if(!value)return;
+  const list=document.getElementById('goalList');
+  if(list.querySelector('li') && list.querySelector('li').textContent==='Your goals will appear here.') list.innerHTML='';
+  const li=document.createElement('li');
+  const label=document.createElement('label');
+  const check=document.createElement('input');check.type='checkbox';check.style.marginRight='9px';
+  const span=document.createElement('span');span.textContent=value;
+  check.addEventListener('change',()=>{span.style.textDecoration=check.checked?'line-through':'none';span.style.opacity=check.checked?'.6':'1';});
+  label.appendChild(check);label.appendChild(span);li.appendChild(label);list.appendChild(li);
+  input.value='';
+}
+
+document.getElementById('journalEntry').value=localStorage.getItem('bloomJournalEntry')||'';
+renderMoodHistory();
+</script>
+</body>
+</html>
